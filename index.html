@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@royopa261 — Ofertas Shopee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black2: #111111;
+    --black3: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #c9a84c33;
+    --white: #f5f0e8;
+    --white-dim: #f5f0e822;
+    --gray: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Header */
+  header {
+    padding: 2rem 2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gold-dim);
+    position: relative;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .logo-handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  .shopee-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-dim);
+    padding: 0.4rem 0.8rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .shopee-badge svg { width: 14px; height: 14px; }
+
+  /* Hero */
+  .hero {
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    max-width: 320px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Input section */
+  .input-section {
+    padding: 3rem 2rem 2rem;
+    max-width: 640px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .input-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--black2);
+    transition: border-color 0.3s;
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--gold);
+  }
+
+  .input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0.9rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    caret-color: var(--gold);
+  }
+
+  .input-wrap input::placeholder {
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+
+  .btn-generate {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-generate:hover {
+    background: var(--gold-light);
+  }
+
+  /* Result */
+  .result-box {
+    margin-top: 1rem;
+    background: var(--black3);
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    padding: 1rem;
+    display: none;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .result-box.show { display: block; }
+
+  .result-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .result-link {
+    font-size: 0.75rem;
+    color: var(--white);
+    word-break: break-all;
+    line-height: 1.5;
+    opacity: 0.8;
+    margin-bottom: 0.8rem;
+    font-family: monospace;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn-copy, .btn-open {
+    flex: 1;
+    padding: 0.6rem;
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .btn-copy {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-weight: 500;
+  }
+
+  .btn-copy:hover { background: var(--gold-light); }
+  .btn-copy.copied { background: #4caf7c; color: white; }
+
+  .btn-open {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+  }
+
+  .btn-open:hover { border-color: var(--gold); }
+
+  /* Error */
+  .error-msg {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: #c0404a;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* Divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    max-width: 640px;
+    margin: 2rem auto 0;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .section-divider span {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  /* How it works */
+  .how {
+    padding: 2rem 2rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .step {
+    text-align: center;
+    padding: 1.2rem 0.8rem;
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    background: var(--black2);
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .step-text {
+    font-size: 0.7rem;
+    color: var(--gray);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--gold-dim);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  footer p {
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* Gold line decoration */
+  .gold-line {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    margin: 1rem auto 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-handle">@royopa261</span>
+    <span class="logo-sub">Afiliado Shopee</span>
+  </div>
+  <div class="shopee-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    Shopee
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Gerador de Links com Desconto</p>
+  <h1 class="hero-title">Cole o link,<br>ganhe o <em>desconto</em></h1>
+  <p class="hero-desc">Encontre qualquer produto na Shopee, cole o link abaixo e receba o link com cupom aplicado.</p>
+  <div class="gold-line"></div>
+</section>
+
+<section class="input-section">
+  <label class="input-label">Link do produto Shopee</label>
+  <div class="input-wrap">
+    <input type="text" id="linkInput" placeholder="Cole aqui o link do produto..." />
+    <button class="btn-generate" onclick="generateLink()">Gerar</button>
+  </div>
+  <p class="error-msg" id="errorMsg">⚠ Cole um link válido da Shopee.</p>
+
+  <div class="result-box" id="resultBox">
+    <p class="result-label">Seu link com desconto</p>
+    <p class="result-link" id="resultLink"></p>
+    <div class="result-actions">
+      <button class="btn-copy" id="btnCopy" onclick="copyLink()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copiar Link
+      </button>
+      <a class="btn-open" id="btnOpen" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Ver Produto
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Como funciona</span></div>
+
+<section class="how">
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <p class="step-text">Encontre o produto na Shopee e copie o link</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <p class="step-text">Cole o link acima e clique em Gerar</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <p class="step-text">Acesse o produto com desconto aplicado</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Feito por <a href="https://shopee.com.br" target="_blank">@royopa261</a> · Links de afiliado Shopee</p>
+  <p style="margin-top:0.4rem; font-size:0.6rem; opacity:0.5;">Os descontos são aplicados via programa de afiliados da Shopee</p>
+</footer>
+
+<script>
+  const AFFILIATE_ID = 'an_18320261087';
+
+  function generateLink() {
+    const input = document.getElementById('linkInput').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    const resultBox = document.getElementById('resultBox');
+    const resultLink = document.getElementById('resultLink');
+    const btnOpen = document.getElementById('btnOpen');
+
+    errorMsg.classList.remove('show');
+    resultBox.classList.remove('show');
+
+    if (!input) {
+      errorMsg.classList.add('show');
+      return;
+    }
+
+    // Accept shopee.com.br links and short links
+    const isShopee = input.includes('shopee.com.br') || input.includes('shope.ee') || input.includes('s.shopee');
+
+    if (!isShopee) {
+      errorMsg.textContent = '⚠ Cole um link válido da Shopee (shopee.com.br ou shope.ee).';
+      errorMsg.classList.add('show');
+      return;
+    }
+
+    let finalUrl;
+
+    try {
+      // If it's already a full shopee.com.br link, inject affiliate param
+      if (input.includes('shopee.com.br')) {
+        const url = new URL(input);
+        url.searchParams.set('mmp_pid', AFFILIATE_ID);
+        // Remove session params to keep link clean
+        url.searchParams.delete('session');
+        finalUrl = url.toString();
+      } else {
+        // Short link: append param (will follow redirect with it)
+        const separator = input.includes('?') ? '&' : '?';
+        finalUrl = input + separator + 'mmp_pid=' + AFFILIATE_ID;
+      }
+    } catch(e) {
+      // Fallback: just append param
+      const separator = input.includes('?') ? '&' : '?';
+      finalUrl = input + separator + 'mmp_pid=' + AFFILIATE_ID;
+    }
+
+    resultLink.textContent = finalUrl;
+    btnOpen.href = finalUrl;
+    resultBox.classList.add('show');
+
+    // Reset copy button
+    const btnCopy = document.getElementById('btnCopy');
+    btnCopy.textContent = '✦ Copiar Link';
+    btnCopy.classList.remove('copied');
+  }
+
+  function copyLink() {
+    const link = document.getElementById('resultLink').textContent;
+    const btn = document.getElementById('btnCopy');
+    navigator.clipboard.writeText(link).then(() => {
+      btn.textContent = '✓ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '✦ Copiar Link';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+
+  // Allow Enter key
+  document.getElementById('linkInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') generateLink();
+  });
+</script>
+</body>
+</html>
